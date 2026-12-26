@@ -57,4 +57,9 @@ public class ProductService implements IProductService {
         product.setImageUrl(dto.getImage());
         return product;
     }
+
+    @Override
+    public Product getProductBasedOnUserRole(Long productId, Long userId) {
+        return null;
+    }
 }

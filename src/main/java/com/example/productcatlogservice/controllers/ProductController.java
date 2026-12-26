@@ -32,6 +32,14 @@ public class ProductController {
         return new ResponseEntity<>(productDto, HttpStatus.OK);
     }
 
+    @GetMapping("/{productId}/{userId}")
+    public ProductDto getProductBaseOnUserRole(@PathVariable Long productId, @PathVariable Long userId) {
+        Product product = productService.getProductBasedOnUserRole(productId, userId);
+        ProductDto productDto = productToDto(product);
+        return productDto;
+    }
+
+
     @PostMapping
     public ResponseEntity<ProductDto> createProduct(@RequestBody ProductDto dto){
         Product product = dtoToProduct(dto);

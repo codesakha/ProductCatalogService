@@ -1,6 +1,8 @@
 package com.example.productcatlogservice.services;
 import java.net.URI;
 import java.util.Map;
+
+import org.springframework.cloud.client.loadbalancer.LoadBalanced;
 import org.springframework.core.ParameterizedTypeReference;
 import org.springframework.http.HttpHeaders;
 import org.springframework.http.HttpMethod;
@@ -12,6 +14,8 @@ import reactor.core.publisher.Mono;
 
 @Service
 public class CommonApiService {
+
+    @LoadBalanced
     private final WebClient webClient;
 
     public CommonApiService(WebClient webClient) {
